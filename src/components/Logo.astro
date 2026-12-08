@@ -1,6 +1,7 @@
 ---
 /**
- * The jnot.net mark, from brand/jnot-logo-b-reversed.svg (dark-background version).
+ * The jnot.net mark, from brand/jnot-logo-reversed.svg (dark-background version).
+ * The j-bracket shares the lettering colour; only the bottom-right bracket and "dot" are teal.
  * Inline so it can inherit colour tokens and draw itself in.
  */
 interface Props {
@@ -25,8 +26,8 @@ const titleId = `logo-${Math.random().toString(36).slice(2, 8)}`;
   focusable="false"
 >
   {label && <title id={titleId}>{label}</title>}
-  <!-- brackets: top-left forms the j -->
-  <path class="frame" pathLength="1" d="M240,-60 H26 A26,26 0 0 0 0,-34 V62 A26,26 0 0 1 -26,88 H-90" />
+  <!-- brackets: top-left forms the j (lettering colour), bottom-right is teal -->
+  <path class="frame frame--j" pathLength="1" d="M240,-60 H26 A26,26 0 0 0 0,-34 V62 A26,26 0 0 1 -26,88 H-90" />
   <path class="frame frame--2" pathLength="1" d="M348,50 V146 A26,26 0 0 1 322,172 H184" />
   <!-- not -->
   <g class="ink">
@@ -60,7 +61,8 @@ const titleId = `logo-${Math.random().toString(36).slice(2, 8)}`;
   }
   .frame,
   .accent { stroke: var(--logo-frame); }
-  .ink { stroke: var(--logo-ink); }
+  .ink,
+  .frame--j { stroke: var(--logo-ink); }
 
   @media (prefers-reduced-motion: no-preference) {
     .logo--draw :is(path, circle) {

@@ -1,0 +1,16 @@
+---
+import Label from '../components/Label.astro';
+import { sectors } from '../data/site';
+---
+
+<section id="sectors" class="section sectors-band band-white" aria-labelledby="sectors-title">
+  <div class="wrap sectors-band__grid">
+    <div>
+      <Label style="margin: 0">06 Sectors</Label>
+      <h2 id="sectors-title" class="sectors-band__title">Sectors I've worked in</h2>
+    </div>
+    <ul class="tags" role="list">
+      {sectors.items.map((t) => <li class="sector">{t}</li>)}
+    </ul>
+  </div>
+</section>

@@ -17,14 +17,14 @@ Node 22.23+ (the scripts in `scripts/` are TypeScript run directly by Node).
 
 ```
 src/
-  data/site.ts              all copy: hero, services, process, maintenance, skills, about, sectors, contact
+  data/site.ts              all copy: hero, services, process, maintenance, skills, sectors, contact
   content/projects/<id>/    one folder per project (only work with screenshots)
     index.md                name, org, blurb, what I built, stack, url (schema in src/content.config.ts)
     desktop.webp            screenshot, picked up automatically
     mobile.webp             screenshot, picked up automatically
   sections/                 the home page, one file per section
   components/               Header, Logo (draws itself in), Label (section labels), Shot (screenshot frames), Icon
-  scripts/main.ts           draw-in on scroll, process line, dialogs, accordion, skill tabs, sectors toggle, copy email
+  scripts/main.ts           draw-in on scroll, process line, dialogs, accordion, skill tabs, copy email
   pages/                    index, 404
   styles/global.css         brand tokens and all styles
 public/                     favicons, manifest, share image, fonts, logo SVGs, CNAME, robots.txt

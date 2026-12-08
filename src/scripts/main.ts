@@ -1,6 +1,6 @@
 /**
  * Page interactions: draw-in on scroll, process line, project dialogs, services accordion,
- * skill tabs, sectors toggle, copy email.
+ * skill tabs, copy email.
  * Everything is server-rendered; without this script all content stays open and readable.
  */
 
@@ -79,19 +79,6 @@ $$('[data-tabs]').forEach((root) => {
       select(to, true);
     });
   });
-});
-
-/* ---------- sectors: show 6, toggle the rest ---------- */
-$$<HTMLButtonElement>('[data-sectors-toggle]').forEach((btn) => {
-  const list = document.getElementById(btn.getAttribute('aria-controls')!)!;
-  const extras = $$('[data-extra]', list);
-  const set = (all: boolean) => {
-    extras.forEach((s) => (s.hidden = !all));
-    btn.setAttribute('aria-expanded', String(all));
-    btn.textContent = all ? btn.dataset.less! : btn.dataset.more!;
-  };
-  set(false);
-  btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
 });
 
 /* ---------- draw-in: lines and logos come to life as they scroll into view ---------- */

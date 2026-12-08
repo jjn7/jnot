@@ -36,7 +36,6 @@ export const nav = [
   { href: '#services', label: 'Services' },
   { href: '#maintenance', label: 'Maintenance' },
   { href: '#skills', label: 'Skills' },
-  { href: '#about', label: 'About' },
 ] as const;
 
 export const hero = {
@@ -159,17 +158,7 @@ export const skills = [
   },
 ] as const;
 
-export const about = {
-  title: 'Retail and hospitality first, then the web',
-  // Joel's own wording.
-  paragraphs: [
-    'I spent eight years in retail management and hospitality before I built my first website. It gave me a first-hand understanding of what small business owners need from their website, and it still shapes how I work.',
-    'At 10, I took apart and rebuilt a desktop computer, then corrupted the family PC. I’ve been fascinated by how technology breaks and how to fix it ever since. In September 2022 I joined an independent creative and marketing studio in Adelaide, where I look after all development work. It was the first role that truly matched my skills and interests. It gave me room to put my problem-solving to work, and to grow into the developer I am today. Every project brings something new to learn, and that’s what keeps me excited about the work.',    'Outside that work, I designed and built Fire Path AI from scratch, and in 2026 I co-founded IP Venture Studio, where it now lives. I also take on my own clients, like All Build SA.',
-  ],
-} as const;
-
 export const sectors = {
-  shown: 6,
   items: [
     'Not-for-profits and community',
     'Government and industry bodies',

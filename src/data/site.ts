@@ -164,8 +164,7 @@ export const about = {
   // Joel's own wording.
   paragraphs: [
     'I spent eight years in retail management and hospitality before I built my first website. It gave me a first-hand understanding of what small business owners need from their website, and it still shapes how I work.',
-    'After studying software engineering at 42 Adelaide, I joined an independent creative and marketing studio in Adelaide in September 2022. I’m the main point of contact for all development work here.',
-    'Outside that work, I designed and built Fire Path AI from scratch, and in 2026 I co-founded IP Venture Studio, where it now lives. I also take on my own clients, like All Build SA.',
+    'At 10, I took apart and rebuilt a desktop computer, then corrupted the family PC. I’ve been fascinated by how technology breaks and how to fix it ever since. In September 2022 I joined an independent creative and marketing studio in Adelaide, where I look after all development work. It was the first role that truly matched my skills and interests. It gave me room to put my problem-solving to work, and to grow into the developer I am today. Every project brings something new to learn, and that’s what keeps me excited about the work.',    'Outside that work, I designed and built Fire Path AI from scratch, and in 2026 I co-founded IP Venture Studio, where it now lives. I also take on my own clients, like All Build SA.',
   ],
 } as const;
 

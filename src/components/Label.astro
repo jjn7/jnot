@@ -1,0 +1,17 @@
+---
+/**
+ * Section label ("01 Work") with the logo's bracket corner, which draws itself in
+ * when the label scrolls into view (see [data-draw] in src/scripts/main.ts).
+ */
+interface Props {
+  style?: string;
+}
+const { style } = Astro.props;
+---
+
+<p class="label" style={style} data-draw>
+  <svg class="label__mark" viewBox="0 0 14 14" aria-hidden="true">
+    <path class="draw" pathLength="1" d="M14,1.5 H7.5 A6,6 0 0 0 1.5,7.5 V14"></path>
+  </svg>
+  <slot />
+</p>

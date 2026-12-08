@@ -1,84 +1,41 @@
 ---
-import SectionHead from '../components/SectionHead.astro';
+import Label from '../components/Label.astro';
 import { about, sectors } from '../data/site';
 ---
 
-<section class="section" id="about" aria-labelledby="about-title">
-  <div class="wrap">
-    <SectionHead index="04" eyebrow="about" title="Retail and hospitality first, then the web" id="about-title" />
-    <div class="layout">
-      <div class="bio">
-        {about.paragraphs.map((p) => <p>{p}</p>)}
-      </div>
-      <dl class="facts">
+<section id="about" class="section" style="padding-top: 0" aria-labelledby="about-title">
+  <div class="wrap about">
+    <div class="about__copy">
+      <Label style="margin: 0">06 About</Label>
+      <h2 id="about-title" class="h2">{about.title}</h2>
+      {about.paragraphs.map((p) => <p>{p}</p>)}
+    </div>
+    <div class="sectors">
+      <span class="corner corner--tl" aria-hidden="true"></span>
+      <span class="corner corner--br" aria-hidden="true"></span>
+      <h3>Sectors I've worked in</h3>
+      <ul class="tags" id="sectors-list" role="list" style="list-style: none; padding: 0; margin: 0">
         {
-          about.facts.map((f) => (
-            <div>
-              <dt class="mono">{f.label}</dt>
-              <dd>{f.value}</dd>
-            </div>
+          sectors.items.map((t, i) => (
+            <li class="sector" data-extra={i >= sectors.shown ? '' : undefined}>
+              {t}
+            </li>
           ))
         }
-      </dl>
-    </div>
-
-    <div class="sectors">
-      <h3 class="eyebrow" id="sectors-title">Sectors I’ve worked in</h3>
-      <ul role="list" aria-labelledby="sectors-title">
-        {sectors.map((s) => <li>{s}</li>)}
       </ul>
+      <button
+        class="textlink"
+        type="button"
+        data-sectors-toggle
+        data-js-only
+        aria-controls="sectors-list"
+        aria-expanded="false"
+        data-more={`Show all ${sectors.items.length} sectors`}
+        data-less="Show fewer"
+        style="align-self: flex-start"
+      >
+        Show all {sectors.items.length} sectors
+      </button>
     </div>
   </div>
 </section>
-
-<style>
-  .sectors {
-    margin-top: clamp(2.75rem, 5vw, 4rem);
-    padding-top: 1.75rem;
-    border-top: 1px dashed var(--line-strong);
-  }
-  .sectors h3 { margin-bottom: 1.1rem; }
-  .sectors ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .sectors li {
-    padding: 0.35rem 0.8rem;
-    border: 1px solid var(--line-strong);
-    border-radius: 999px;
-    background: var(--ink-2);
-    font-size: 0.92rem;
-    color: var(--mist);
-    line-height: 1.4;
-  }
-  .layout {
-    display: grid;
-    gap: 2.5rem;
-  }
-  @media (min-width: 56em) {
-    .layout {
-      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-      gap: clamp(3rem, 6vw, 6rem);
-      align-items: start;
-    }
-  }
-  .bio {
-    display: grid;
-    gap: 1.1rem;
-    max-width: 38rem;
-    font-size: var(--step-1);
-    line-height: 1.6;
-  }
-  .bio p:first-child { color: var(--paper); }
-  .facts {
-    display: grid;
-    border-top: 1px solid var(--line-strong);
-    margin-top: 0.4rem;
-  }
-  .facts div {
-    display: grid;
-    grid-template-columns: 6.5rem 1fr;
-    gap: 1rem;
-    padding-block: 0.9rem;
-    border-bottom: 1px solid var(--line);
-  }
-  dt { color: var(--muted); font-size: var(--step--1); padding-top: 0.15rem; }
-  dd { color: var(--mist); }
-</style>

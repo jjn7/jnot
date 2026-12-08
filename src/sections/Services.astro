@@ -1,0 +1,64 @@
+---
+import Icon from '../components/Icon.astro';
+import Label from '../components/Label.astro';
+import { services, process } from '../data/site';
+---
+
+<section id="services" class="section band-white" aria-label="Services and process">
+  <div class="wrap two-col">
+    <div class="stack">
+      <div>
+        <Label>02 Services</Label>
+        <h2 class="h2">What I can help with</h2>
+      </div>
+      <div class="accordion" data-accordion>
+        {
+          services.map((g, i) => (
+            <div class="acc">
+              <button class="acc__btn" type="button" aria-expanded="true" aria-controls={`svc-${i}`}>
+                {g.group}
+                <span class="acc__meta">
+                  {g.items.length} {(g.items.length as number) === 1 ? 'service' : 'services'}
+                  <Icon name="chevron" size={18} colour="#2C6B67" />
+                </span>
+              </button>
+              <ul class="acc__panel" id={`svc-${i}`}>
+                {g.items.map((t) => (
+                  <li>
+                    <Icon name="check" size={18} colour="#2C6B67" />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <div class="stack">
+      <div>
+        <Label>03 Process</Label>
+        <h2 class="h2">How I work</h2>
+        <p class="lede">Four steps from brief to launch, with visible progress throughout.</p>
+      </div>
+      <div class="steps-wrap" data-draw data-steps>
+      <svg class="steps__line" aria-hidden="true"><path class="draw" pathLength="1" d=""></path></svg>
+      <ol class="steps">
+        {
+          process.map((s, i) => {
+            const last = i === process.length - 1;
+            return (
+              <li class:list={['step', { 'step--dark': last }]}>
+                <span class:list={['corner', last ? 'corner--br' : 'corner--tl']} aria-hidden="true" />
+                <span class="step__n">{String(i + 1).padStart(2, '0')}</span>
+                <strong>{s.title}</strong>
+                <span>{s.body}</span>
+              </li>
+            );
+          })
+        }
+      </ol>
+      </div>
+    </div>
+  </div>
+</section>

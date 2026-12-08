@@ -1,104 +1,60 @@
 ---
+import Icon from '../components/Icon.astro';
 import Logo from '../components/Logo.astro';
-import Frame from '../components/Frame.astro';
-import { site } from '../data/site';
+import { hero, whatIDo, facts, marquee, briefMailto } from '../data/site';
 ---
 
-<section class="hero" id="top" aria-labelledby="hero-title">
-  <Frame animate />
-  <div class="wrap inner">
-    <div class="mark">
-      <Logo animate label="jnot.net" />
+<section id="top" class="hero on-dark" aria-labelledby="hero-title">
+  <div class="blob blob--a" aria-hidden="true"></div>
+  <div class="blob blob--b" aria-hidden="true"></div>
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <div class="hero__logo"><Logo animate label="jnot.net" /></div>
+      <p class="hero__eyebrow rise" data-draw>
+        <svg class="label__mark" viewBox="0 0 14 14" aria-hidden="true"><path class="draw" pathLength="1" d="M14,1.5 H7.5 A6,6 0 0 0 1.5,7.5 V14"></path></svg>
+        {hero.eyebrow}
+      </p>
+      <h1 id="hero-title" class="rise rise--1">{hero.headline} <span class="shine">{hero.headlineShine}</span></h1>
+      <p class="hero__intro rise rise--2">{hero.intro}</p>
+      <p class="hero__sub rise rise--3">{hero.sub}</p>
+      <div class="hero__ctas rise rise--4">
+        <a class="btn btn--light sheen" href="#work">View work</a>
+        <a class="btn btn--outline" href={briefMailto}>Start a project</a>
+      </div>
     </div>
-    <p class="hello mono">Hi, I’m <strong>{site.name}</strong>.</p>
-    <h1 id="hero-title">
-      {site.hook}<span class="caret" aria-hidden="true">▮</span>
-    </h1>
-    <p class="lede">{site.lede}</p>
-    <p class="availability">
-      <span class="dot" aria-hidden="true"></span>
-      {site.availability}
-    </p>
-    <div class="actions">
-      <a class="btn btn-primary" href="#work">View work <span class="arrow" aria-hidden="true">↓</span></a>
-      <a class="btn" href="#contact">Get in touch</a>
+
+    <div class="framed rise rise--2" data-draw>
+      <svg class="framed__line framed__line--tl" viewBox="0 0 180 180" aria-hidden="true"><path class="draw" pathLength="1" d="M180,7 H40 A33,33 0 0 0 7,40 V180" stroke="#F4F7F6" stroke-width="10"></path></svg>
+      <svg class="framed__line framed__line--br" viewBox="0 0 180 180" aria-hidden="true"><path class="draw draw--late" pathLength="1" d="M0,173 H140 A33,33 0 0 0 173,140 V0" stroke="#5FA39C" stroke-width="10"></path></svg>
+      <div class="whatido">
+        <h2 class="whatido__title">What I do</h2>
+        {
+          whatIDo.map((row) => (
+            <a class="whatido__row" href="#services">
+              <Icon name={row.icon} size={22} colour="#5FA39C" />
+              <span>
+                <strong>{row.title}</strong>
+                <span>{row.detail}</span>
+              </span>
+            </a>
+          ))
+        }
+        <dl class="whatido__facts">
+          {
+            facts.map((f) => (
+              <>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      {[...marquee, ...marquee].map((t) => <span>{t}</span>)}
     </div>
   </div>
 </section>
-
-<style>
-  .hero {
-    position: relative;
-    display: grid;
-    align-items: center;
-    min-height: calc(100svh - var(--header-h));
-    padding-block: clamp(3.5rem, 9vh, 6rem);
-    text-align: center;
-    --frame-colour: var(--teal);
-  }
-  .inner {
-    display: grid;
-    justify-items: center;
-    gap: clamp(1rem, 2.6vh, 1.6rem);
-  }
-  .mark {
-    width: clamp(9.5rem, 30vw, 15rem);
-    margin-bottom: clamp(0.25rem, 2vh, 1rem);
-  }
-  .hello {
-    font-size: var(--step--1);
-    color: var(--sage);
-    letter-spacing: 0.02em;
-  }
-  .hello strong { color: var(--teal-bright); font-weight: 500; }
-  h1 {
-    font-size: var(--step-4);
-    max-width: 15ch;
-    line-height: 1.04;
-    letter-spacing: -0.035em;
-  }
-  .caret {
-    color: var(--lime);
-    font-weight: 400;
-    margin-left: 0.06em;
-    animation: blink 1.15s steps(1) infinite;
-  }
-  @keyframes blink {
-    50% { opacity: 0; }
-  }
-  .lede {
-    max-width: 36ch;
-    font-size: var(--step-1);
-    color: var(--mist);
-    line-height: 1.5;
-  }
-  .availability {
-    max-width: 52ch;
-    font-family: var(--mono);
-    font-size: var(--step--1);
-    line-height: 1.7;
-    color: var(--sage);
-  }
-  .dot {
-    display: inline-block;
-    margin-right: 0.55rem;
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: var(--spark);
-    box-shadow: 0 0 0 0 rgb(70 227 166 / 0.5);
-    animation: pulse 2.4s ease-out infinite;
-    vertical-align: 0.05rem;
-  }
-  @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgb(70 227 166 / 0.45); }
-    70%, 100% { box-shadow: 0 0 0 9px rgb(70 227 166 / 0); }
-  }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75rem;
-    margin-top: 0.5rem;
-  }
-</style>

@@ -17,31 +17,33 @@ Node 22.23+ (the scripts in `scripts/` are TypeScript run directly by Node).
 
 ```
 src/
-  data/site.ts              all non-case-study copy: hero, contact, process, skills, about, code strip
-  content/projects/<id>/    one folder per project
-    index.md                case study fields (schema in src/content.config.ts)
+  data/site.ts              all copy: hero, services, process, maintenance, skills, about, sectors, contact
+  content/projects/<id>/    one folder per project (only work with screenshots)
+    index.md                name, org, blurb, what I built, stack, url (schema in src/content.config.ts)
     desktop.webp            screenshot, picked up automatically
     mobile.webp             screenshot, picked up automatically
   sections/                 the home page, one file per section
-  components/               Logo, Frame (corner brackets), Device (screenshot frames), ProjectCard…
-  pages/                    index, work/[slug] (case study template), 404
-  styles/global.css         design tokens and shared styles
-public/                     favicon, share image, CNAME, robots.txt
-brand/                      original logo files (not published)
+  components/               Header, Logo (draws itself in), Label (section labels), Shot (screenshot frames), Icon
+  scripts/main.ts           draw-in on scroll, process line, dialogs, accordion, skill tabs, sectors toggle, copy email
+  pages/                    index, 404
+  styles/global.css         brand tokens and all styles
+public/                     favicons, manifest, share image, fonts, logo SVGs, CNAME, robots.txt
+brand/                      brand guide, tokens, every logo version, favicon sources (not published)
 scripts/                    screenshot, viewport and launch-check tools
 ```
 
 ## Adding or changing a project
 
-1. Edit `src/content/projects/<id>/index.md`. `featured: true` puts it in the grid and gives it a case study page; `order` sets its position.
-2. Leave `name` out until the client (and, for agency work, the agency) has said yes. Until then the site shows the `anonymous` label. This repo is public, so a name in the file is published even if the site doesn't show it.
-   `via` is `direct` for your own clients or `agency` for agency work. Never write the agency's name in this repo.
-3. Add the live `url`, then capture screenshots:
+1. Add `src/content/projects/<id>/index.md` with `order`, `cat` (`client` or `own`), `name`, `org`, `blurb`, `built`, `stack` and `url`. Only use a client's name with their OK.
+2. Capture screenshots:
    ```sh
-   npm run shoot -- coffee-roaster
+   npm run shoot -- <id>
    ```
    This saves `desktop.webp` (1440×900 @2x) and `mobile.webp` (390×844 @2x) beside the project file. Check them: cookie banners and pop-ups get captured too. Astro resizes them to responsive WebP at build time.
-4. Once the copy is checked, set `draft: false`.
+
+## Contact
+
+No form: contact is direct email and LinkedIn. "Start a project" and "Send a brief" open an email to admin@jnot.net with a short brief template filled in (`contact.brief` in `src/data/site.ts`). "Get in touch" in the header scrolls to the Contact section, so it still works for people with no email app set up.
 
 ## Before launch
 

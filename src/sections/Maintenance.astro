@@ -1,0 +1,51 @@
+---
+import Label from '../components/Label.astro';
+import Icon from '../components/Icon.astro';
+import { maintenance, contact } from '../data/site';
+
+const askMailto = `mailto:${contact.email}?subject=${encodeURIComponent(maintenance.askSubject)}`;
+---
+
+<section id="maintenance" class="section" aria-labelledby="maintenance-title">
+  <div class="wrap care">
+    <div class="care__copy">
+      <Label style="margin: 0">04 Maintenance</Label>
+      <h2 id="maintenance-title" class="h2">{maintenance.title}</h2>
+      {maintenance.intro.map((p, i) => <p class={i === 0 ? 'care__lead' : undefined}>{p}</p>)}
+      <div class="care__extras">
+        <h3>{maintenance.extrasTitle}</h3>
+        <ul role="list">
+          {maintenance.extras.map((t) => (
+            <li>
+              <Icon name="check" size={18} colour="#2C6B67" />
+              {t}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="framed care__frame" data-draw>
+      <svg class="framed__line framed__line--tl" viewBox="0 0 160 160" aria-hidden="true"><path class="draw" pathLength="1" d="M160,6 H38 A32,32 0 0 0 6,38 V160" stroke="#0A2422" stroke-width="8"></path></svg>
+      <svg class="framed__line framed__line--br" viewBox="0 0 160 160" aria-hidden="true"><path class="draw draw--late" pathLength="1" d="M0,154 H122 A32,32 0 0 0 154,122 V0" stroke="#2C6B67" stroke-width="8"></path></svg>
+      <div class="price">
+        <p class="price__from">From</p>
+        <p class="price__amount">
+          <span class="price__num">${maintenance.price}</span>
+          <span class="price__unit">AUD / month</span>
+        </p>
+        <p class="price__tag">{maintenance.tagline}</p>
+        <ul class="price__list" role="list">
+          {maintenance.included.map((t) => (
+            <li>
+              <Icon name="check" size={18} colour="#5FA39C" />
+              {t}
+            </li>
+          ))}
+        </ul>
+        <p class="price__note">{maintenance.hostingNote}</p>
+        <a class="btn btn--light sheen" href={askMailto}>Ask about maintenance</a>
+      </div>
+    </div>
+  </div>
+</section>

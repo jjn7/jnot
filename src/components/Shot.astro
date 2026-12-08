@@ -1,0 +1,42 @@
+---
+/**
+ * A screenshot in a browser or phone frame. WebP and responsive sizes are made at build time.
+ * With no image it shows a labelled placeholder that the launch check picks up.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  kind: 'desktop' | 'mobile';
+  image?: ImageMetadata;
+  alt: string;
+  /** How wide the frame renders at each breakpoint. */
+  sizes: string;
+  projectId: string;
+}
+
+const { kind, image, alt, sizes, projectId } = Astro.props;
+const widths = kind === 'desktop' ? [400, 640, 960, 1280, 1600] : [160, 240, 360, 480, 780];
+---
+
+<figure class:list={['shot', `shot--${kind}`]} style="margin: 0">
+  {kind === 'desktop' && <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i></div>}
+  {
+    image ? (
+      <Image
+        src={image}
+        alt={alt}
+        widths={widths.filter((w) => w <= image.width)}
+        sizes={sizes}
+        format="webp"
+        quality={80}
+        loading="lazy"
+        decoding="async"
+      />
+    ) : (
+      <div class="shot__missing" data-todo={`${projectId}: ${kind} screenshot`}>
+        {kind} screenshot to come
+      </div>
+    )
+  }
+</figure>

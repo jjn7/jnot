@@ -40,6 +40,14 @@ try {
       const page = await browser.newPage();
       await page.goto(base + p, { width, height: width < 700 ? 812 : 900, scale: 1, mobile: width < 700 }, 1800);
       await page.loadLazyContent();
+      // reveal every draw-in element and let the animations finish, so nothing looks missing
+      await page.eval(`(async () => {
+        document.querySelectorAll('[data-draw]').forEach((el) => {
+          el.classList.add('in-view');
+          el.querySelectorAll('.logo--view').forEach((l) => l.classList.add('logo--draw'));
+        });
+        await new Promise((r) => setTimeout(r, 3500));
+      })()`);
       // full-page capture repositions fixed/sticky elements; pin them to the top instead
       await page.eval(`(() => {
         const s = document.createElement('style');

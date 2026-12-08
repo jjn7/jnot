@@ -1,0 +1,39 @@
+/* jnot.net brand tokens - generated from tokens.json */
+:root {
+  --brand-ink: #0A2422;
+  --brand-teal: #2C6B67;
+  --brand-teal-light: #5FA39C;
+  --brand-light: #F4F7F6;
+  --surface: #F6F9F8;
+  --surface-raised: #FFFFFF;
+  --tint: #DCEBE9;
+  --deep: #0A2422;
+  --ink: #0A2422;
+  --ink-muted: #4A605E;
+  --accent: #2C6B67;
+  --on-accent: #FFFFFF;
+  --line: #D3DFDD;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-12: 48px;
+  --space-24: 96px;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 24px;
+}
+
+[data-theme="dark"] {
+  --surface: #0A2422;
+  --surface-raised: #12302D;
+  --tint: #1F4A46;
+  --deep: #2C6B67;
+  --ink: #F4F7F6;
+  --ink-muted: #A9BDBA;
+  --accent: #5FA39C;
+  --on-accent: #0A2422;
+  --line: #24433F;
+}

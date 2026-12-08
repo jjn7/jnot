@@ -1,159 +1,122 @@
 ---
-import SectionHead from '../components/SectionHead.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import BuildCard from '../components/BuildCard.astro';
-import { getFeatured } from '../lib/projects';
-import { codeWork, clientBuilds } from '../data/site';
+import Label from '../components/Label.astro';
+import Shot from '../components/Shot.astro';
+import Icon from '../components/Icon.astro';
+import { getProjects } from '../lib/projects';
 
-const projects = await getFeatured();
-
-const groups = [
-  {
-    via: 'direct',
-    title: 'Client work',
-    note: 'Some directly with the business owner, some as a developer at an Adelaide studio. Agency clients aren’t named.',
-    builds: clientBuilds,
-  },
-  {
-    via: 'own',
-    title: 'My own ventures',
-    note: 'Sites and software for IP Venture Studio, which I co-founded in 2026.',
-  },
-  {
-    via: 'agency',
-    title: 'Agency work',
-    note: 'Built as a developer at an Adelaide marketing agency.',
-  },
-]
-  .map((g) => ({ builds: [], ...g, projects: projects.filter((p) => p.data.via === g.via) }))
-  .filter((g) => g.projects.length > 0 || g.builds.length > 0);
-
-// Headings only help when there's more than one group.
-const showHeads = groups.length > 1;
+const projects = await getProjects();
+const host = (url?: string) => (url ? new URL(url).hostname.replace(/^www\./, '') : undefined);
 ---
 
-<section class="section" id="work" aria-labelledby="work-title">
-  <div class="wrap">
-    <SectionHead index="01" eyebrow="work" title="Selected work" id="work-title">
-      <p>Websites and software, from the first brief through to launch.</p>
-    </SectionHead>
-
-    {
-      groups.map((g) => (
-        <div class="group">
-          {showHeads && (
-            <div class="group-head">
-              <h3>{g.title}</h3>
-              <p>{g.note}</p>
-            </div>
-          )}
-          {g.projects.length > 0 && (
-            <ul class:list={['grid', { 'grid--one': g.projects.length === 1, 'grid--pair': g.projects.length === 2 }]} role="list">
-              {g.projects.map((project) => (
-                <li>
-                  <ProjectCard project={project} wide={g.projects.length === 1} />
-                </li>
-              ))}
-            </ul>
-          )}
-          {g.builds.length > 0 && (
-            <ul class="grid builds" role="list">
-              {g.builds.map((b) => (
-                <li>
-                  <BuildCard {...b} />
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      ))
-    }
-
-    <div class="code">
-      <h3 class="eyebrow"><span class="slash" aria-hidden="true">&lt;/&gt;</span> Code: work that isn’t a site design</h3>
-      <ul role="list" class="code-list">
-        {
-          codeWork.map((item) => (
-            <li>
-              <h4>{item.title}</h4>
-              <p>{item.body}</p>
-              <p class="tags mono">{item.tags.join(' · ')}</p>
-            </li>
-          ))
-        }
-      </ul>
+<section id="work" class="section" aria-labelledby="work-title">
+  <div class="wrap work">
+    <div class="section-head">
+      <div>
+        <Label>01 Work</Label>
+        <h2 id="work-title" class="h2">Selected work</h2>
+        <p class="lede">Websites and software, from first brief to launch.</p>
+      </div>
     </div>
+
+    <ul class="work-grid" role="list">
+      {
+        projects.map((p) => (
+          <li>
+            <article class="card card--feat">
+              <span class="corner corner--tl" aria-hidden="true" />
+              <span class="corner corner--br" aria-hidden="true" />
+              <div class="card__shots" aria-hidden="true">
+                <Shot kind="desktop" image={p.desktop} alt="" sizes="(max-width: 600px) 80vw, (max-width: 900px) 40vw, 320px" projectId={p.id} />
+                <Shot kind="mobile" image={p.mobile} alt="" sizes="(max-width: 600px) 24vw, 100px" projectId={p.id} />
+              </div>
+              <div class="card__top">
+                <span class="card__org">{p.data.org}</span>
+                {p.data.wip && <span class="badge">In progress</span>}
+              </div>
+              <h3>{p.data.name}</h3>
+              <p class="card__blurb">{p.data.blurb}</p>
+              <div class="tags">
+                {p.data.stack.slice(0, 3).map((t) => <span class="tag">{t}</span>)}
+                {p.data.stack.length > 3 && <span class="more">+{p.data.stack.length - 3} more</span>}
+              </div>
+              <button class="textlink" type="button" data-open-dialog={`pd-${p.id}`} data-js-only aria-haspopup="dialog">
+                View details <Icon name="arrow" />
+              </button>
+              {p.data.url && (
+                <a class="textlink nojs-link" href={p.data.url} target="_blank" rel="noopener">
+                  Visit {host(p.data.url)} <Icon name="external" />
+                </a>
+              )}
+            </article>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>
 
+{
+  projects.map((p) => (
+    <dialog id={`pd-${p.id}`} class="project" aria-labelledby={`pd-${p.id}-title`}>
+      <span class="dlg-corner dlg-corner--tl" aria-hidden="true" />
+      <div class="dlg">
+        <span class="dlg-corner dlg-corner--br dlg-corner--end" aria-hidden="true" />
+        <div class="dlg__head">
+          <div>
+            <p>{p.data.org}</p>
+            <h3 id={`pd-${p.id}-title`}>{p.data.name}</h3>
+          </div>
+          <button class="iconbtn" type="button" data-close aria-label="Close">
+            <Icon name="close" size={18} />
+          </button>
+        </div>
+        {p.data.wip && <span class="badge">In progress</span>}
+        <p class="dlg__blurb">{p.data.blurb}</p>
+        <div class="dlg__shots">
+          <Shot
+            kind="desktop"
+            image={p.desktop}
+            alt={`${p.data.name} website on a desktop screen`}
+            sizes="(max-width: 700px) 70vw, 600px"
+            projectId={p.id}
+          />
+          <Shot
+            kind="mobile"
+            image={p.mobile}
+            alt={`${p.data.name} website on a phone`}
+            sizes="(max-width: 700px) 22vw, 190px"
+            projectId={p.id}
+          />
+        </div>
+        <div>
+          <p class="dlg__built">What I built</p>
+          <ul class="dlg__built-list">
+            {p.data.built.map((b) => (
+              <li>
+                <Icon name="check" size={18} colour="#2C6B67" />
+                {b}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p class="dlg__built">Built with</p>
+          <div class="tags">{p.data.stack.map((t) => <span class="tag">{t}</span>)}</div>
+        </div>
+        {p.data.url && (
+          <div class="dlg__actions">
+            <a class="btn btn--dark btn--sm" href={p.data.url} target="_blank" rel="noopener">
+              Visit {host(p.data.url)} <Icon name="external" />
+              <span class="sr-only">(opens in a new tab)</span>
+            </a>
+          </div>
+        )}
+      </div>
+    </dialog>
+  ))
+}
+
 <style>
-  .group + .group { margin-top: clamp(3rem, 6vw, 4.5rem); }
-  .group-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.35rem 1.25rem;
-    margin-bottom: 1.5rem;
-    padding-bottom: 0.9rem;
-    border-bottom: 1px solid var(--line);
-  }
-  .group-head h3 { font-size: var(--step-1); }
-  .group-head p { color: var(--muted); font-size: 0.95rem; }
-
-  .grid {
-    display: grid;
-    gap: clamp(1.25rem, 2.5vw, 1.75rem);
-    grid-template-columns: 1fr;
-  }
-  .grid > li { display: grid; }
-  @media (min-width: 44em) {
-    .grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (min-width: 75em) {
-    .grid { grid-template-columns: repeat(3, 1fr); }
-  }
-  /* a single project gets the full width; a pair stays two-up */
-  .grid--one { grid-template-columns: 1fr !important; }
-  @media (min-width: 75em) {
-    .grid--pair { grid-template-columns: repeat(2, 1fr); }
-  }
-  .grid + .builds { margin-top: clamp(1.25rem, 2.5vw, 1.75rem); }
-
-  /* a last card on its own row spans the row, so the grid never ends with a gap */
-  @media (min-width: 44em) and (max-width: 74.99em) {
-    .builds > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  }
-  @media (min-width: 75em) {
-    .builds > li:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
-  }
-
-  .code {
-    margin-top: clamp(3rem, 6vw, 4.5rem);
-    padding-top: 1.75rem;
-    border-top: 1px dashed var(--line-strong);
-  }
-  .code h3 { margin-bottom: 1.25rem; }
-  .code-list {
-    display: grid;
-    gap: 1px;
-    background: var(--line);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    overflow: hidden;
-  }
-  @media (min-width: 52em) {
-    .code-list { grid-template-columns: repeat(3, 1fr); }
-    .code-list > li:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
-    .code-list > li:last-child:nth-child(3n + 2) { grid-column: span 2; }
-  }
-  .code-list li {
-    display: grid;
-    gap: 0.45rem;
-    align-content: start;
-    padding: 1.25rem 1.35rem 1.4rem;
-    background: var(--ink-2);
-  }
-  h4 { font-size: var(--step-0); font-weight: 600; }
-  .code-list p { color: var(--sage); font-size: 0.95rem; line-height: 1.55; }
-  .code-list .tags { color: var(--teal-bright); font-size: var(--step--1); }
+  /* With scripts the dialog holds the live link, so the card shows "View details" only */
+  :global(html.js) .nojs-link { display: none; }
 </style>

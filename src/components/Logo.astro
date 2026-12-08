@@ -5,8 +5,8 @@
  * Inline so it can inherit colour tokens and draw itself in.
  */
 interface Props {
-  /** Draw the strokes in on load. */
-  animate?: boolean;
+  /** `true` draws the strokes in on load; `'view'` waits until a [data-draw] parent scrolls into view. */
+  animate?: boolean | 'view';
   /** Accessible name. Pass an empty string when the logo is decorative (e.g. inside a labelled link). */
   label?: string;
   class?: string;
@@ -16,7 +16,7 @@ const titleId = `logo-${Math.random().toString(36).slice(2, 8)}`;
 ---
 
 <svg
-  class:list={['logo', { 'logo--draw': animate }, className]}
+  class:list={['logo', { 'logo--draw': animate === true, 'logo--view': animate === 'view' }, className]}
   viewBox="-90 -72 450 256"
   fill="none"
   stroke-width="24"
@@ -53,8 +53,9 @@ const titleId = `logo-${Math.random().toString(36).slice(2, 8)}`;
 
 <style>
   .logo {
-    --logo-frame: var(--teal-bright);
-    --logo-ink: var(--paper);
+    /* reversed (dark-background) colours: brand-light and brand-teal-light */
+    --logo-frame: #5fa39c;
+    --logo-ink: #f4f7f6;
     width: 100%;
     height: auto;
     overflow: visible;
@@ -68,14 +69,21 @@ const titleId = `logo-${Math.random().toString(36).slice(2, 8)}`;
     .logo--draw :is(path, circle) {
       stroke-dasharray: 1;
       stroke-dashoffset: 1;
-      animation: draw 0.9s var(--ease) forwards;
+      animation: logo-draw 0.9s var(--ease) forwards;
     }
     .logo--draw .frame { animation-duration: 1.1s; }
     .logo--draw .frame--2 { animation-delay: 0.1s; }
     .logo--draw .ink :is(path, circle) { animation-delay: 0.35s; }
     .logo--draw .small :is(path, circle) { animation-delay: 0.6s; animation-duration: 0.7s; }
   }
-  @keyframes draw {
+  /* draw-on-view: hidden until main.ts adds .logo--draw */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .logo--view:not(.logo--draw) :is(path, circle) {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes logo-draw {
     to { stroke-dashoffset: 0; }
   }
 </style>

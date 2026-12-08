@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../sections/Hero.astro';
 import Work from '../sections/Work.astro';
-import Process from '../sections/Process.astro';
+import Services from '../sections/Services.astro';
+import Maintenance from '../sections/Maintenance.astro';
 import Skills from '../sections/Skills.astro';
 import About from '../sections/About.astro';
 import Contact from '../sections/Contact.astro';
@@ -12,21 +13,24 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: site.name,
-  url: site.url,
-  jobTitle: 'Web Designer & Developer',
-  description: site.lede,
-  sameAs: [contact.linkedin].filter(Boolean),
-  worksFor: { '@type': 'Organization', name: 'IP Venture Studio', url: 'https://ipventurestudio.com.au' },
+  url: `${site.url}/`,
+  jobTitle: 'Web designer and developer',
+  email: `mailto:${contact.email}`,
+  sameAs: [contact.linkedin],
   alumniOf: { '@type': 'EducationalOrganization', name: '42 Adelaide' },
+  knowsAbout: ['WordPress', 'Shopify', 'Web development', 'Google Tag Manager', 'GA4', 'SEO', 'Stripe', 'Next.js', 'React', 'PHP', 'Python'],
 };
 ---
 
 <Base>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
-  <Hero />
-  <Work />
-  <Process />
-  <Skills />
-  <About />
+  <main id="main">
+    <Hero />
+    <Work />
+    <Services />
+    <Maintenance />
+    <Skills />
+    <About />
+  </main>
   <Contact />
 </Base>

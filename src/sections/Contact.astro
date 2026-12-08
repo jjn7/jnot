@@ -1,108 +1,53 @@
 ---
-import SectionHead from '../components/SectionHead.astro';
-import Frame from '../components/Frame.astro';
-import { contact } from '../data/site';
+import Label from '../components/Label.astro';
+import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import { contact, briefMailto } from '../data/site';
 
-const prettyUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
-
-type Row = { label: string; value: string; href?: string; external?: boolean; todo?: string };
-const rows: Row[] = [
-  { label: 'email', value: contact.email, href: `mailto:${contact.email}` },
-  { label: 'whatsapp', value: contact.whatsapp.display, href: contact.whatsapp.href, external: true },
-  contact.linkedin
-    ? { label: 'linkedin', value: prettyUrl(contact.linkedin), href: contact.linkedin, external: true }
-    : { label: 'linkedin', value: 'Add your profile URL in src/data/site.ts', todo: 'contact: LinkedIn URL' },
-];
+const linkedinShort = contact.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const year = new Date().getFullYear();
 ---
 
-<section class="section contact" id="contact" aria-labelledby="contact-title">
-  <div class="wrap inner">
-    <Frame corners={['tl', 'br']} />
-    <SectionHead index="05" eyebrow="contact" title="So, what will you ask?" id="contact-title">
-      <p>Tell me about the site you need, or just say hello.</p>
-    </SectionHead>
-    <ul class="links" role="list">
-      {
-        rows.map((r) => (
-          <li hidden={!r.href && !import.meta.env.DEV} data-todo={!r.href && !import.meta.env.DEV ? r.todo : undefined}>
-            {r.href ? (
-              <a
-                href={r.href}
-                target={r.external ? '_blank' : undefined}
-                rel={r.external ? 'noopener' : undefined}
-              >
-                <span class="label mono">{r.label}</span>
-                <span class="value">{r.value}</span>
-                <span class="go" aria-hidden="true">{r.external ? '↗' : '→'}</span>
-                {r.external && <span class="visually-hidden">(opens in a new tab)</span>}
-              </a>
-            ) : (
-              <div class="row-todo todo" data-todo={r.todo}>
-                <span class="label mono">{r.label}</span>
-                <span class="value">{r.value}</span>
-              </div>
-            )}
-          </li>
-        ))
-      }
-    </ul>
+<section id="contact" class="contact on-dark" aria-labelledby="contact-title">
+  <div class="blob blob--c" aria-hidden="true"></div>
+  <div class="wrap contact__grid">
+    <div class="contact__copy">
+      <Label style="margin: 0">07 Contact</Label>
+      <h2 id="contact-title">So, what will you <span class="shine">ask?</span></h2>
+      <p>Tell me about the site you need, or just say hello. {contact.reply}</p>
+      <a class="btn btn--light sheen" href={briefMailto}>Send a brief</a>
+    </div>
+    <div class="framed framed--sm" data-draw>
+      <svg class="framed__line framed__line--tl" viewBox="0 0 140 140" aria-hidden="true"><path class="draw" pathLength="1" d="M140,6 H34 A28,28 0 0 0 6,34 V140" stroke="#F4F7F6" stroke-width="8"></path></svg>
+      <svg class="framed__line framed__line--br" viewBox="0 0 140 140" aria-hidden="true"><path class="draw draw--late" pathLength="1" d="M0,134 H106 A28,28 0 0 0 134,106 V0" stroke="#5FA39C" stroke-width="8"></path></svg>
+      <div class="links">
+        <div class="linkcard linkcard--email">
+          <a class="linkcard__main" href={`mailto:${contact.email}`}>
+            <span><small>Email</small><span>{contact.email}</span></span>
+            <Icon name="arrow" size={18} colour="#5FA39C" />
+          </a>
+          <button class="copybtn" type="button" data-copy={contact.email} data-js-only>
+            <Icon name="copy" size={16} />
+            <span data-copy-label>Copy</span>
+            <span class="sr-only"> email address</span>
+          </button>
+          <span class="sr-only" aria-live="polite" data-copy-status></span>
+        </div>
+        <a class="linkcard" href={contact.linkedin} target="_blank" rel="noopener">
+          <span><small>LinkedIn</small><span>{linkedinShort}</span></span>
+          <Icon name="external" size={18} colour="#5FA39C" />
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
+      </div>
+    </div>
   </div>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__brand">
+        <span class="footer__logo" data-draw><Logo animate="view" label="jnot.net" /></span>
+        <span>web designer &amp; developer · adelaide ↔ anywhere</span>
+      </div>
+      <span>© {year} Joel Nottle</span>
+    </div>
+  </footer>
 </section>
-
-<style>
-  .inner {
-    position: relative;
-    display: grid;
-    padding: clamp(2.5rem, 6vw, 4.5rem) clamp(0.9rem, 5vw, 4rem);
-    --frame-inset: 0;
-    --frame-colour: var(--teal-bright);
-  }
-  @media (min-width: 60em) {
-    .inner {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-      gap: 4rem;
-      align-items: center;
-    }
-    .inner :global(.head) { margin-bottom: 0; }
-  }
-  .links {
-    border-top: 1px solid var(--line-strong);
-    max-width: 48rem;
-  }
-  .links li { border-bottom: 1px solid var(--line-strong); }
-  .links a,
-  .row-todo {
-    display: grid;
-    grid-template-columns: 5.5rem 1fr auto;
-    align-items: center;
-    gap: 1rem;
-    min-height: 3.75rem;
-    padding: 0.85rem 0.25rem;
-    text-decoration: none;
-  }
-  /* phones: label above the value so long addresses don't break mid-word */
-  @media (max-width: 39.99em) {
-    .links a, .row-todo { grid-template-columns: 1fr auto; gap: 0.15rem 1rem; }
-    .label { grid-column: 1 / -1; }
-  }
-  @media (min-width: 40em) {
-    .links a, .row-todo { grid-template-columns: 8rem 1fr auto; }
-  }
-  .row-todo { border-width: 1px; margin-block: 0.4rem; padding-inline: 0.6rem; }
-  .label { color: var(--muted); font-size: var(--step--1); }
-  .value {
-    color: var(--paper);
-    font-size: var(--step-1);
-    font-weight: 500;
-    overflow-wrap: break-word;
-    transition: color 0.2s;
-  }
-  .row-todo .value { color: var(--lime); font-size: var(--step--1); font-weight: 400; }
-  .go {
-    color: var(--teal-bright);
-    font-size: var(--step-1);
-    transition: transform 0.25s var(--ease), color 0.2s;
-  }
-  .links a:hover .value { color: var(--lime); }
-  .links a:hover .go { color: var(--lime); transform: translateX(4px); }
-</style>

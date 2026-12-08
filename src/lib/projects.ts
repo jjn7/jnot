@@ -5,8 +5,6 @@ export type Project = CollectionEntry<'projects'>;
 
 export interface ProjectView {
   id: string;
-  href: string;
-  title: string;
   data: Project['data'];
   desktop?: ImageMetadata;
   mobile?: ImageMetadata;
@@ -24,23 +22,10 @@ function findShot(id: string, kind: 'desktop' | 'mobile'): ImageMetadata | undef
   return key ? shots[key] : undefined;
 }
 
-export function toView(entry: Project): ProjectView {
-  const { data, id } = entry;
-  return {
-    id,
-    href: `/work/${id}/`,
-    title: data.name ?? data.anonymous,
-    data,
-    desktop: findShot(id, 'desktop'),
-    mobile: findShot(id, 'mobile'),
-  };
-}
-
-/** Featured projects in grid order: client work, then my own ventures, then agency work. */
-export async function getFeatured(): Promise<ProjectView[]> {
-  const all = await getCollection('projects', ({ data }) => data.featured);
-  const rank = { direct: 0, own: 1, agency: 2 } as const;
+/** All projects in page order, with their screenshots. */
+export async function getProjects(): Promise<ProjectView[]> {
+  const all = await getCollection('projects');
   return all
-    .sort((a, b) => rank[a.data.via] - rank[b.data.via] || a.data.order - b.data.order)
-    .map(toView);
+    .sort((a, b) => a.data.order - b.data.order)
+    .map(({ id, data }) => ({ id, data, desktop: findShot(id, 'desktop'), mobile: findShot(id, 'mobile') }));
 }

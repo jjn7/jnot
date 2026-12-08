@@ -56,7 +56,7 @@ export const whatIDo = [
 ] as const;
 
 export const facts = [
-  { label: 'Now', value: 'Web developer for an Adelaide marketing studio' },
+  { label: 'Now', value: 'Web developer for an Adelaide Marketing & Advertising Agency' },
   { label: 'Also', value: 'Co-founder, IP Venture Studio' },
 ] as const;
 
